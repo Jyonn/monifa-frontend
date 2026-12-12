@@ -18,4 +18,12 @@ describe("TOTP input", () => {
   it("rejects HOTP", () => {
     expect(() => parseOtpUri("otpauth://hotp/Test:alice?secret=JBSWY3DPEHPK3PXP&counter=1")).toThrow();
   });
+
+  it("rejects unsupported periods before submitting an imported or manual entry", () => {
+    const url = "otpauth://totp/Test:alice?secret=JBSWY3DPEHPK3PXP&period=301";
+    expect(() => parseOtpUri(url)).toThrow("更新周期");
+    const draft = parseOtpUri(url.replace("301", "30"));
+    expect(() => normalizeManualDraft({ ...draft, period: 5.5 })).toThrow("更新周期");
+    expect(() => normalizeManualDraft({ ...draft, secret: "ABC" })).toThrow("Base32");
+  });
 });

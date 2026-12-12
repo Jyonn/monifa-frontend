@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  build: { assetsInlineLimit: 0 },
   plugins: [
     react(),
     VitePWA({
@@ -11,7 +12,8 @@ export default defineConfig({
       manifest: {
         name: "Monifa · 时符",
         short_name: "时符",
-        description: "A multi-SSO TOTP authenticator",
+        description: "同步管理两步验证码，支持离线使用。",
+        lang: "zh-CN",
         theme_color: "#173f3a",
         background_color: "#f4f7f3",
         display: "standalone",
@@ -23,6 +25,7 @@ export default defineConfig({
         ]
       },
       workbox: {
+        globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
         navigateFallback: "index.html",
         runtimeCaching: []
       }

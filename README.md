@@ -12,6 +12,8 @@ npm run dev
 
 The frontend expects the Django API at `VITE_API_BASE_URL`. Production builds use `https://api.monifa.jyonn.space` and deploy to GitHub Pages at `https://monifa.jyonn.space`.
 
+Open `/#/preview` on the local Vite development server for an interactive preview with sample entries. Entry edits are in memory, and favorites stay in the current browser. Publishing share links and changing linked identities require a real account.
+
 ## Security model
 
 - Access JWTs stay in memory; rotating refresh JWTs are stored in `localStorage`.
